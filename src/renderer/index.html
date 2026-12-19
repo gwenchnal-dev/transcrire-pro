@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src media: blob:; connect-src media:; style-src 'self' 'unsafe-inline'; img-src data:">
+<link rel="stylesheet" href="style.css"><title>Transcrire Pro</title></head>
+<body><div id="app">
+<header>
+  <h1>Transcrire Pro</h1>
+  <button id="b-open" class="primary">Transcrire un audio…</button><button id="b-proj">Ouvrir un projet</button><button id="b-save">Enregistrer</button>
+  <select id="b-exp" title="Exporter"><option value="">Exporter…</option><option value="docx">Word (.docx)</option><option value="md">Markdown (Obsidian)</option><option value="txt">Texte brut</option><option value="srt">Sous-titres SRT</option><option value="vtt">Sous-titres VTT</option></select>
+  <button id="b-spk">Noms des locuteurs</button>
+  <span class="sp"></span><span id="status"></span><span id="title"></span><button id="b-set">Réglages</button><button id="b-about">À propos</button>
+</header>
+<div id="progress"><i></i></div>
+<div id="fmt">
+  <button data-c="undo" title="Annuler (Ctrl+Z)">↶</button><button data-c="redo" title="Rétablir (Ctrl+Y)">↷</button><span class="bar"></span>
+  <select id="f-style" title="Style"><option value="p">Texte</option><option value="h1">Titre 1</option><option value="h2">Titre 2</option><option value="h3">Titre 3</option></select>
+  <select id="f-font" title="Police"><option>Cambria</option><option>Calibri</option><option>Georgia</option><option>Times New Roman</option><option>Arial</option><option>Verdana</option><option>Courier New</option></select>
+  <select id="f-size" title="Taille"><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option></select><span class="bar"></span>
+  <button data-c="bold" title="Gras (Ctrl+B)"><b>G</b></button><button data-c="italic" title="Italique (Ctrl+I)"><i>I</i></button><button data-c="underline" title="Souligné (Ctrl+U)"><u>S</u></button><button data-c="strikeThrough" title="Barré"><s>ab</s></button><span class="bar"></span>
+  <label class="col" title="Couleur du texte">A<input type="color" id="f-color" value="#c00000"></label><label class="col hi" title="Surlignage"><span>ab</span><input type="color" id="f-hi" value="#fff200"></label><span class="bar"></span>
+  <button data-c="justifyLeft" title="Aligner à gauche">⯇≡</button><button data-c="justifyCenter" title="Centrer">≡</button><button data-c="justifyRight" title="Aligner à droite">≡⯈</button><button data-c="justifyFull" title="Justifier">☰</button><span class="bar"></span>
+  <button data-c="insertUnorderedList" title="Liste à puces">• ≡</button><button data-c="insertOrderedList" title="Liste numérotée">1. ≡</button><button data-c="outdent" title="Diminuer le retrait">⇤</button><button data-c="indent" title="Augmenter le retrait">⇥</button><span class="bar"></span>
+  <button data-c="removeFormat" title="Effacer la mise en forme">Tx</button>
+  <span class="sp"></span><input id="find" placeholder="Rechercher…" title="Entrée : occurrence suivante"><span id="count" class="mut"></span>
+</div>
+<main>
+  <section id="left">
+    <div id="job" hidden></div><div id="sheet-wrap"><div id="sheet" contenteditable="true" spellcheck="true" lang="fr"></div></div>
+  </section>
+  <aside><div id="assistant"><h2>Assistant</h2><div id="chat"></div>
+    <div id="ask"><textarea id="q" placeholder="Reformule, résume, rédige… Le texte sélectionné sert de contexte. (Entrée = envoyer, Maj+Entrée = nouvelle ligne)"></textarea><button id="mic" title="Dicter ta demande">🎤</button><button id="send" class="primary">Envoyer</button></div></div>
+    <div id="player">
+      <div id="pname">Aucun audio chargé</div>
+      <div id="wave"></div>
+      <input id="seek" type="range" min="0" max="1" step="0.1" value="0" title="Position dans l'audio">
+      <div id="pbar"><span id="clock">00:00 <small>/ 00:00</small></span>
+        <button id="b-10" title="Reculer de 10 s">⏪ 10 s</button><button id="b-5" title="Reculer de 5 s">◀ 5 s</button>
+        <button id="pp" title="Lecture / pause (Ctrl+Espace)">▶ Lire</button>
+        <button id="b5" title="Avancer de 5 s">5 s ▶</button><button id="b10" title="Avancer de 10 s">10 s ⏩</button></div>
+      <div id="speed"><span>Vitesse</span><input id="rate" type="range" min="0.5" max="2" step="0.05" value="1" title="Vitesse de lecture"><b id="rateval">1,00×</b><button id="rate1" title="Vitesse normale">1×</button></div>
+    </div>
+  </aside>
+</main></div><div id="spkmenu" hidden></div>
+
+<dialog id="d-about"><h3>Transcrire Pro</h3>
+  <div class="tabs"><button id="t-ver" class="on">Versions</button><button id="t-lic">Licence et crédits</button></div>
+  <div id="p-ver" class="pane"></div>
+  <div id="p-lic" class="pane" hidden></div>
+  <p class="mut" id="a-copy"></p><div class="row"><button id="a-web">Page de téléchargement</button><button id="a-ok" class="primary">Fermer</button></div></dialog>
+<dialog id="d-spk"><h3>Noms des locuteurs</h3><div id="spk-list"></div><p class="mut">Les lettres sont attribuées tranche par tranche : vérifie à l'oreille qu'une lettre désigne bien la même personne.</p><div class="row"><button id="spk-ok" class="primary">Appliquer</button></div></dialog>
+<dialog id="d-set"><h3>Réglages</h3>
+  <label>Clé API OpenRouter (stockée chiffrée sur ce PC)<input id="s-key" type="password" placeholder="sk-or-… (laisser vide pour ne pas changer)"></label>
+  <label>Glossaire : noms propres attendus (envoyé au moteur, aide sans garantir)<textarea id="s-gloss" rows="2"></textarea></label>
+  <label>Modèle de l'assistant (gratuits en premier)<select id="s-model"></select></label>
+  <label>Modèle de repli de l'assistant (facultatif, payant)<select id="s-fb"></select></label>
+  <label>Traitement audio avant transcription<select id="s-trait"><option value="auto">Automatique : l'assistant règle selon l'écoute</option><option value="fixe">Réglages fixes par défaut</option><option value="aucun">Aucun</option></select></label>
+  <div id="s-msg"></div>
+  <div class="row"><span id="s-mem"></span><button id="s-forget">Effacer la mémoire de l'assistant</button></div>
+  <label style="flex-direction:row;gap:6px"><input id="s-eye" type="checkbox"> Afficher la clé que je tape</label>
+  <div class="row"><button id="s-test">Tester la clé</button><button id="s-cancel">Fermer</button><button id="s-ok" class="primary">Enregistrer</button></div></dialog>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-test
+release
+*.log
+livraison-windows
+.DS_Store
+.env
+.env.*
+*.tpro
+*.code-workspace
+graphify-out
+.github/workflows/

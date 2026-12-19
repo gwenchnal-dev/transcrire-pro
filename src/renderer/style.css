@@ -1,0 +1,75 @@
+/* Direction : « régie son » en version claire — châssis gris perle, feuille blanche aux angles vifs, un seul signal vermillon. Les minutages sont en chasse fixe, comme sur une console. */
+@font-face { font-family:'Barlow Condensed'; font-weight:600; src:url(fonts/barlow-condensed-600.woff2) }
+@font-face { font-family:'Barlow Condensed'; font-weight:700; src:url(fonts/barlow-condensed-700.woff2) }
+@font-face { font-family:'Barlow'; font-weight:400; src:url(fonts/barlow-400.woff2) }
+@font-face { font-family:'Barlow'; font-weight:500; src:url(fonts/barlow-500.woff2) }
+@font-face { font-family:'Barlow'; font-weight:600; src:url(fonts/barlow-600.woff2) }
+@font-face { font-family:'Plex Mono'; font-weight:400; src:url(fonts/ibm-plex-mono-400.woff2) }
+@font-face { font-family:'Plex Mono'; font-weight:600; src:url(fonts/ibm-plex-mono-600.woff2) }
+:root { --g0:#e5e5e0; --g1:#f7f7f4; --g2:#ecece7; --g3:#cfcfc8; --g4:#a4a59e; --g5:#666a6f; --g6:#2a2d31; --paper:#ffffff; --ink:#17191c; --sig:#ff5a1f; --sig-d:#d9430c; --ok:#1f8a5b; --err:#c0392b;
+  --ui:'Barlow','Segoe UI',system-ui,sans-serif; --cap:'Barlow Condensed','Arial Narrow',sans-serif; --mono:'Plex Mono',Consolas,monospace }
+* { box-sizing:border-box }
+[hidden] { display:none !important } /* sans cela, display:grid du menu des locuteurs annule l'attribut hidden */
+html,body { margin:0; height:100%; background:var(--g0); color:var(--g6); font:14px/1.4 var(--ui); overflow:hidden }
+button,select,input,textarea { font:inherit; color:inherit }
+button { border:1px solid var(--g3); background:var(--g2); border-radius:2px; padding:5px 12px; cursor:pointer; transition:border-color .12s, background .12s }
+button:hover { border-color:var(--sig); background:var(--g3) } button:active { transform:translateY(1px) }
+button.primary { background:var(--sig); color:#16110d; border-color:var(--sig); font-weight:600 } button.primary:hover { background:#ff7440 }
+:focus-visible { outline:2px solid var(--sig); outline-offset:1px }
+select { border:1px solid var(--g3); background:var(--g2); border-radius:2px; padding:4px 6px }
+.mut { color:var(--g5); font-size:12px }
+#app { display:grid; grid-template-rows:auto 2px auto 1fr; height:100vh }
+header { display:flex; gap:8px; align-items:center; padding:8px 14px; background:var(--g1); border-bottom:1px solid var(--g3) }
+header h1 { font:700 19px var(--cap); letter-spacing:.14em; text-transform:uppercase; margin:0 14px 0 0; color:var(--ink); padding-left:10px; border-left:4px solid var(--sig) }
+.sp { flex:1 } #title { color:var(--g6); font:400 12px var(--mono); max-width:34ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#progress { background:var(--g1) } #progress i { display:block; height:100%; width:0; background:var(--sig); transition:width .3s }
+#status { color:var(--g5); font-size:12px; max-width:46ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+/* barre de mise en forme */
+#fmt { display:flex; align-items:center; gap:2px; padding:5px 12px; background:var(--g2); border-bottom:1px solid var(--g3); flex-wrap:wrap }
+#fmt button { min-width:30px; padding:3px 7px; border-color:transparent; background:transparent } #fmt button:hover { background:var(--g3); border-color:var(--g4) } #fmt button.on { background:var(--sig); color:#16110d; border-color:var(--sig) }
+#fmt select { background:var(--g1) } #fmt .bar { width:1px; height:20px; background:var(--g4); margin:0 5px }
+#fmt .col { position:relative; font-weight:700; padding:2px 8px; cursor:pointer; border-bottom:3px solid #c00000 } #fmt .col.hi { border-bottom-color:var(--ink)200 } #fmt .col input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer }
+#find { border:1px solid var(--g3); border-radius:2px; padding:3px 8px; width:150px; background:var(--g1) }
+main { display:grid; grid-template-columns:1fr 430px; min-height:0 }
+#left { position:relative; min-height:0; min-width:0; display:grid; background:var(--g0) }
+#sheet-wrap { overflow:auto; padding:26px 20px 48px; min-height:0 }
+/* la feuille : seule zone claire de l'écran */
+#sheet { background:var(--paper); border:1px solid var(--g3); width:min(100%,860px); min-height:100%; margin:0 auto; padding:56px 64px 80px; box-shadow:10px 10px 0 #1a1d2033; outline:none; font:12pt/1.55 Cambria,Georgia,serif; color:var(--ink) }
+#sheet p { margin:0 0 .7em } #sheet h1 { font-size:1.6em; margin:.6em 0 .4em } #sheet h2 { font-size:1.3em; margin:.6em 0 .3em } #sheet h3 { font-size:1.1em }
+#sheet p.now { background:#fff0e8; box-shadow:-6px 0 0 #fff0e8, -9px 0 0 var(--sig) }
+#sheet .ts { font:600 .72em var(--mono); color:var(--sig-d); cursor:pointer; user-select:none; padding:0 3px; border-bottom:1px solid transparent } #sheet .ts:hover { border-bottom-color:var(--sig-d) }
+#sheet .spk { font:600 .8em var(--cap); letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--ink); border-radius:0; padding:1px 7px; cursor:pointer; user-select:none }
+#sheet mark.hit { background:#ffd54a } #sheet:empty::before { content:'Transcris un audio ou ouvre un projet. Tu peux aussi écrire directement ici.'; color:#8b929b }
+/* lecteur */
+#player { display:grid; gap:8px; padding:11px 14px 13px; background:var(--g0); border-top:1px solid var(--g3) }
+#pname { font:600 12px var(--cap); letter-spacing:.12em; text-transform:uppercase; color:var(--g5); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#wave { background:#fff; border:1px solid var(--g3); padding:3px 4px; min-height:48px; cursor:pointer }
+#pbar { display:flex; gap:5px; align-items:center; flex-wrap:wrap } #clock { font:600 26px var(--mono); width:100%; letter-spacing:.02em; color:var(--ink) } #clock small { color:var(--g4); font-size:14px }
+#pbar button,#pbar select { background:var(--g2); border:1px solid var(--g3); border-radius:2px; padding:4px 8px; font-size:13px } #pbar button:hover { border-color:var(--sig) }
+#pbar #pp { background:var(--sig); color:#16110d; border-color:var(--sig); font-weight:700; min-width:84px }
+/* assistant */
+aside { border-left:1px solid var(--g3); background:var(--g1); display:grid; grid-template-rows:1fr auto; min-height:0 }
+#assistant { display:grid; grid-template-rows:auto 1fr auto; min-height:0 }
+aside h2 { margin:0; padding:11px 14px; font:700 14px var(--cap); letter-spacing:.16em; text-transform:uppercase; color:var(--ink); border-bottom:1px solid var(--g3) }
+#chat { overflow:auto; padding:12px 14px; display:flex; flex-direction:column; gap:10px }
+.msg { padding:8px 11px; border-radius:0; white-space:pre-wrap; font-size:13.5px } .msg.user { background:var(--g3); align-self:flex-end; border-right:3px solid var(--sig) } .msg.ai { background:var(--g0); border:1px solid var(--g3); color:var(--ink) } .msg.err { color:var(--err) }
+.msg .acts { margin-top:7px; display:flex; gap:6px; flex-wrap:wrap } .msg .acts button { font-size:12px; padding:3px 8px }
+#ask { display:flex; gap:6px; padding:10px; border-top:1px solid var(--g3) } #ask textarea { flex:1; resize:none; height:58px; border:1px solid var(--g3); border-radius:2px; padding:6px; background:var(--g0) }
+#mic.rec { background:var(--err); color:#16110d; border-color:var(--err); animation:rec 1s steps(2) infinite } @keyframes rec { 50% { opacity:.55 } }
+#spkmenu { position:fixed; z-index:9; background:var(--g1); border:1px solid var(--g4); box-shadow:6px 6px 0 #1a1d2033; padding:4px; display:grid } #spkmenu button { border:none; background:none; text-align:left } #spkmenu button:hover { background:var(--sig); color:#16110d }
+dialog { border:1px solid var(--g4); border-radius:0; background:var(--g1); color:var(--g6); padding:20px 22px; min-width:420px; box-shadow:10px 10px 0 #1a1d2033 } dialog::backdrop { background:#1a1d2033 }
+dialog h3 { margin:0 0 12px; font:700 18px var(--cap); letter-spacing:.14em; text-transform:uppercase; color:var(--ink) } dialog label { display:grid; gap:3px; margin:8px 0; font-size:12px; color:var(--g5) } dialog input,dialog select,dialog textarea { border:1px solid var(--g3); border-radius:2px; padding:6px; background:var(--g0); color:var(--ink) }
+#s-msg { font-size:12px; min-height:1.4em } dialog .row { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; align-items:center }
+#seek,#rate { width:100%; accent-color:var(--sig) } #speed { display:grid; grid-template-columns:auto 1fr auto auto; gap:8px; align-items:center; font-size:12px; color:var(--g5) } #speed b { color:var(--ink); min-width:5ch; font-family:var(--mono) } #speed button { padding:2px 8px }
+/* panneau de progression */
+#job { position:absolute; z-index:5; top:18px; left:50%; transform:translateX(-50%); width:min(560px,92%); background:var(--g1); border:1px solid var(--g4); border-top:4px solid var(--sig); box-shadow:10px 10px 0 #1a1d2033; padding:16px 20px }
+#job h3 { margin:0 0 2px; font:700 18px var(--cap); letter-spacing:.1em; text-transform:uppercase; color:var(--ink) } #job .sub { color:var(--g5); font-size:12px; margin-bottom:10px }
+#job .bar { height:6px; background:var(--g0); margin:6px 0 12px } #job .bar i { display:block; height:100%; background:var(--sig); width:0; transition:width .4s }
+#job ol { list-style:none; margin:0; padding:0; display:grid; gap:5px } #job li { display:flex; gap:9px; align-items:baseline; color:var(--g4) } #job li .ic { width:1.3em; text-align:center }
+#job li.on { color:var(--ink); font-weight:600 } #job li.on .ic { color:var(--sig) } #job li.ok { color:var(--g6) } #job li.ok .ic { color:var(--ok) } #job li small { font:400 12px var(--mono); color:var(--g5) }
+#job .note { margin-top:10px; font-size:12.5px; color:var(--g5); min-height:1.3em } #job.fail { border-top-color:var(--err) } #job .fail { color:var(--err); margin-top:10px; white-space:pre-wrap } #job .x { float:right; padding:1px 8px }
+header button,header h1,#fmt button { white-space:nowrap } header h1 { flex:none } #status { flex:0 1 auto; min-width:0 } #title { flex:none; max-width:22ch }
+::-webkit-scrollbar { width:11px; height:11px } ::-webkit-scrollbar-track { background:var(--g0) } ::-webkit-scrollbar-thumb { background:var(--g3); border:2px solid var(--g0) } ::-webkit-scrollbar-thumb:hover { background:var(--g4) }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important } }
+#d-about { min-width:520px; max-width:600px } .tabs { display:flex; gap:0; margin-bottom:10px; border-bottom:1px solid var(--g3) } .tabs button { border:none; border-bottom:3px solid transparent; background:none; border-radius:0; font:600 14px var(--cap); letter-spacing:.1em; text-transform:uppercase } .tabs button.on { border-bottom-color:var(--sig) }
+.pane { max-height:340px; overflow:auto; font-size:13px; line-height:1.5 } .pane h4 { margin:10px 0 4px; font:700 15px var(--cap); letter-spacing:.08em } .pane ul { margin:0; padding-left:18px } .pane p { margin:6px 0 }
