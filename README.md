@@ -11,8 +11,7 @@ Dernière version : **[onglet Releases](https://github.com/gwenchnal-dev/transcr
 | Système | Fichier |
 |---|---|
 | Windows 10 / 11 (64 bits) | `Transcrire-Pro-x.y.z-portable.exe` |
-| macOS Apple Silicon (M1 et suivants) | `Transcrire-Pro-x.y.z-mac-arm64.dmg` |
-| macOS Intel | `Transcrire-Pro-x.y.z-mac-x64.dmg` |
+| macOS (Intel ; fonctionne aussi sur Apple Silicon grâce à Rosetta, que macOS propose d'installer) | `Transcrire-Pro-x.y.z-mac-x64.dmg` |
 
 `SHA256SUMS.txt` permet de vérifier le fichier (voir [SECURITY.md](SECURITY.md)).
 

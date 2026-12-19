@@ -11,6 +11,6 @@ Ouvre une « Security advisory » privée dans l'onglet *Security* du dépôt Gi
 ## Vérifier un téléchargement
 Chaque version publiée contient `SHA256SUMS.txt`. Compare l'empreinte du fichier téléchargé :
 - Windows (PowerShell) : `Get-FileHash .\Transcrire-Pro-0.1.0-portable.exe -Algorithm SHA256`
-- macOS : `shasum -a 256 Transcrire-Pro-0.1.0-mac-arm64.dmg`
+- macOS : `shasum -a 256 Transcrire-Pro-0.1.0-mac-x64.dmg`
 
 Les applications ne sont pas signées par un certificat payant : Windows et macOS afficheront un avertissement au premier lancement (voir la notice d'installation du README).

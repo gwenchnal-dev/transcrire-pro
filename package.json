@@ -8,8 +8,8 @@
     "build": "node build.mjs",
     "start": "npm run build && electron .",
     "test": "npm run build && node --test dist-test/core.test.js",
-    "dist:win": "npm run build && electron-builder --win portable --x64 -c.win.signAndEditExecutable=false",
-    "dist:mac": "npm run build && electron-builder --mac dmg"
+    "dist:win": "npm run build && electron-builder --config builder.win.json --win portable --x64 -c.win.signAndEditExecutable=false",
+    "dist:mac": "npm run build && electron-builder --config builder.mac.json --mac dmg"
   },
   "devDependencies": {
     "@fontsource/barlow": "^5.3.1",
@@ -27,53 +27,6 @@
     "ffprobe-static": "^3.1.0",
     "html-to-docx": "^2.0.0",
     "wavesurfer.js": "^8.1.2"
-  },
-  "build": {
-    "appId": "fr.eco-liberta.transcrire-pro",
-    "productName": "Transcrire Pro",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**",
-      "package.json",
-      "!**/*.map"
-    ],
-    "asarUnpack": [
-      "node_modules/ffmpeg-static/**",
-      "node_modules/ffprobe-static/**"
-    ],
-    "win": {
-      "icon": "build/icon.png",
-      "target": [
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "artifactName": "Transcrire-Pro-${version}-portable.exe",
-      "files": [
-        "!node_modules/ffprobe-static/bin/{darwin,linux}/**",
-        "!node_modules/ffmpeg-static/ffmpeg",
-        "!node_modules/ffmpeg-static/ffmpeg.README"
-      ]
-    },
-    "copyright": "Copyright © 2026 Denis Loessence",
-    "mac": {
-      "icon": "build/icon.png",
-      "category": "public.app-category.productivity",
-      "target": [
-        "dmg"
-      ],
-      "artifactName": "Transcrire-Pro-${version}-mac-${arch}.dmg",
-      "files": [
-        "!node_modules/ffprobe-static/bin/{win32,linux}/**",
-        "!node_modules/ffmpeg-static/ffmpeg.exe",
-        "!node_modules/ffmpeg-static/ffmpeg.README"
-      ]
-    }
   },
   "author": "Denis Loessence",
   "license": "GPL-3.0-only",

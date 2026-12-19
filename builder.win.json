@@ -1,0 +1,32 @@
+{
+  "appId": "fr.eco-liberta.transcrire-pro",
+  "productName": "Transcrire Pro",
+  "copyright": "Copyright © 2026 Denis Loessence",
+  "directories": {
+    "output": "release"
+  },
+  "asarUnpack": [
+    "node_modules/ffmpeg-static/**",
+    "node_modules/ffprobe-static/**"
+  ],
+  "files": [
+    "dist/**",
+    "package.json",
+    "!**/*.map",
+    "!node_modules/ffprobe-static/bin/{darwin,linux}/**",
+    "!node_modules/ffmpeg-static/ffmpeg",
+    "!node_modules/ffmpeg-static/ffmpeg.README"
+  ],
+  "win": {
+    "icon": "build/icon.png",
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "Transcrire-Pro-${version}-portable.exe"
+  }
+}
