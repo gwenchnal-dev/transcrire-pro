@@ -1,49 +1,51 @@
 # Transcrire Pro
 
-Application de bureau gratuite : **audio → transcription en français → éditeur minuté → assistant de rédaction**.
-Pensée pour les comptes rendus de réunions longues (plusieurs heures) : l'audio est découpé, nettoyé avec ffmpeg, transcrit via OpenRouter (modèle gratuit, repli payant en option), puis remis en un seul document minuté, synchronisé avec un lecteur audio.
+Free desktop app: **audio → French transcription → timed editor → writing assistant.**
+Built for minutes of long meetings (several hours): the audio is split, cleaned with ffmpeg, transcribed through OpenRouter (free model, optional paid fallback), then reassembled into a single timestamped document synchronised with an audio player.
 
-© 2026 Denis Loessence — licence [GNU GPL v3](LICENSE).
+> **Note:** the app's interface and its transcription are **in French**. Need another language or a fix? Open an [issue](https://github.com/gwenchnal-dev/transcrire-pro/issues) and I will look into it.
 
-## Téléchargement
-Dernière version : **[onglet Releases](https://github.com/gwenchnal-dev/transcrire-pro/releases/latest)**
+© 2026 Denis Loessence — licensed under the [GNU GPL v3](LICENSE).
 
-| Système | Fichier |
+## Download
+Latest version: **[Releases tab](https://github.com/gwenchnal-dev/transcrire-pro/releases/latest)**
+
+| System | File |
 |---|---|
-| Windows 10 / 11 (64 bits) | `Transcrire-Pro-x.y.z-portable.exe` |
-| macOS (Intel ; fonctionne aussi sur Apple Silicon grâce à Rosetta, que macOS propose d'installer) | `Transcrire-Pro-x.y.z-mac-x64.dmg` |
+| Windows 10 / 11 (64-bit) | `Transcrire-Pro-x.y.z-portable.exe` |
+| macOS (Intel build; also runs on Apple Silicon through Rosetta, which macOS offers to install) | `Transcrire-Pro-x.y.z-mac-x64.dmg` |
 
-`SHA256SUMS.txt` permet de vérifier le fichier (voir [SECURITY.md](SECURITY.md)).
+`SHA256SUMS.txt` lets you verify the download (see [SECURITY.md](SECURITY.md)).
 
 ## Installation
-Les applications ne sont pas signées par un certificat payant : le système affiche un avertissement la première fois. C'est attendu.
+The apps are not signed with a paid certificate, so your system shows a warning the first time. This is expected.
 
 ### Windows
-1. Télécharge le `.exe` et place-le où tu veux (Bureau, par exemple). Rien à installer : ffmpeg est inclus.
-2. Double-clique dessus. Si « Windows a protégé votre ordinateur » apparaît : **Informations complémentaires → Exécuter quand même**.
-3. Le démarrage prend 10 à 30 secondes (la version portable se décompresse à chaque lancement).
+1. Download the `.exe` and put it anywhere (Desktop, for example). Nothing to install: ffmpeg is included.
+2. Double-click it. If "Windows protected your PC" appears: **More info → Run anyway**.
+3. Start-up takes 10 to 30 seconds (the portable version unpacks itself at each launch).
 
 ### macOS
-1. Ouvre le `.dmg` et glisse **Transcrire Pro** dans **Applications**.
-2. Au premier lancement, si macOS dit que l'app ne peut pas être vérifiée : **clic droit sur l'app → Ouvrir → Ouvrir**. 
-   Si macOS annonce que l'app est « endommagée », ouvre le Terminal et lance : `xattr -dr com.apple.quarantine "/Applications/Transcrire Pro.app"`
-3. Autorise le micro quand macOS le demande (uniquement pour la dictée de l'assistant).
+1. Open the `.dmg` and drag **Transcrire Pro** into **Applications**.
+2. On first launch, if macOS says the app cannot be verified: **right-click the app → Open → Open**.
+   If macOS says the app is "damaged", open Terminal and run: `xattr -dr com.apple.quarantine "/Applications/Transcrire Pro.app"`
+3. Allow the microphone when macOS asks (only used for dictating to the assistant).
 
-### Première configuration (Windows et macOS)
-1. Crée une clé sur [openrouter.ai](https://openrouter.ai) (menu *Keys*).
-2. Dans l'app : **Réglages** → colle la clé (la case « Afficher » permet de la vérifier) → **Tester la clé** → choisis le modèle de l'assistant → **Enregistrer**.
-3. **Transcrire un audio…** puis choisis ton fichier (mp3, wav, m4a, mp4…).
+### First setup (Windows and macOS)
+1. Create a key on [openrouter.ai](https://openrouter.ai) (*Keys* menu).
+2. In the app: **Réglages** (Settings) → paste the key (the "Afficher" checkbox lets you check it) → **Tester la clé** (Test the key) → choose the assistant model → **Enregistrer** (Save).
+3. **Transcrire un audio…** (Transcribe an audio file), then pick your file (mp3, wav, m4a, mp4…).
 
-La clé est stockée chiffrée sur ton ordinateur. Elle n'est jamais envoyée ailleurs qu'à OpenRouter.
+The key is stored encrypted on your computer and is only ever sent to OpenRouter.
 
-## Développer
+## Development
 ```
 npm install
-npm start      # lance l'application
+npm start      # run the app
 npm test       # tests
-npm run dist:mac / npm run dist:win   # paquets (le .exe Windows sans icône intégrée depuis un Mac)
+npm run dist:win / npm run dist:mac   # packages (a Windows .exe built from a Mac has no embedded file icon)
 ```
-Publier une version : mettre à jour `package.json` et `CHANGELOG.md`, construire (`npm run dist:win`, `npm run dist:mac`), calculer `SHA256SUMS.txt`, puis `gh release create vX.Y.Z <fichiers>`.
+Releasing: update `package.json` and `CHANGELOG.md`, build (`npm run dist:win`, `npm run dist:mac`), compute `SHA256SUMS.txt`, then `gh release create vX.Y.Z <files>`.
 
-## Contribuer
-Les issues et pull requests sont bienvenues. Toute contribution est publiée sous la même licence GPL v3.
+## Contact
+Questions, bugs or fix requests: open an [issue](https://github.com/gwenchnal-dev/transcrire-pro/issues).

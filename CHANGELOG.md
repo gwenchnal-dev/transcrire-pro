@@ -1,10 +1,10 @@
-# Versions
+# Changelog
 
-## 0.1.0 — 19 décembre 2026
-Première version publique.
-- Transcription d'un audio en français : découpe en tranches de 20 min, nettoyage ffmpeg, envoi à OpenRouter (modèle gratuit, repli payant), texte remis bout à bout avec minutage.
-- Éditeur type traitement de texte, avec locuteurs renommables, recherche, enregistrement et réouverture de projet.
-- Lecteur audio intégré : forme d'onde, curseur de position, vitesse 0,5× à 2×, sauts de 5 et 10 s, clic sur un minutage.
-- Assistant de rédaction (Entrée pour envoyer), dictée au micro, mémoire des corrections acceptées.
-- Exports Word (A4), Markdown, texte, SRT, VTT.
-- Windows (.exe portable) et macOS (.dmg).
+## 0.1.0 — 19 December 2026
+First public release.
+- French transcription of long audio: split into 20-minute slices, ffmpeg cleaning, sent to OpenRouter (free model, paid fallback), text reassembled end to end with timestamps.
+- Word-processor-style editor with renamable speakers, search, save and reopen projects.
+- Built-in audio player: waveform, position slider, speed 0.5× to 2×, 5 s and 10 s jumps, click a timestamp to seek.
+- Writing assistant (Enter to send), microphone dictation, memory of accepted corrections.
+- Exports: Word (A4), Markdown, plain text, SRT, VTT.
+- Windows (portable .exe) and macOS (.dmg).

@@ -1,7 +1,7 @@
 {
   "name": "transcrire-pro",
   "version": "0.1.0",
-  "description": "Transcription audio en français, éditeur minuté et assistant de rédaction (OpenRouter).",
+  "description": "French audio transcription, timed editor and writing assistant (OpenRouter).",
   "main": "dist/main/main.js",
   "private": true,
   "scripts": {
